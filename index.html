@@ -1,1 +1,174 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه نمایشی مدیریت اطلاعات</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#080f19;
+ color:#e8edf5;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.container{width:100%;max-width:950px}
+.header{text-align:center;margin-bottom:35px}
+.logo{
+ width:76px;height:76px;border:1px solid #b89a56;
+ border-radius:20px;display:grid;place-items:center;
+ margin:0 auto 18px;font-size:32px;color:#d4b56c;
+ background:#111d2b;
+}
+h1{font-size:23px;margin:10px 0;color:#e5c779}
+.subtitle{color:#8e9aab;font-size:13px;line-height:2}
+.demo{
+ display:inline-block;color:#e9c875;border:1px solid #75633b;
+ padding:7px 15px;border-radius:20px;font-size:11px;margin-top:12px
+}
+.panel{
+ background:#101b29;border:1px solid #26384b;
+ border-radius:18px;padding:28px;
+ box-shadow:0 20px 60px #0006;
+}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+ background:#142335;border:1px solid #30445a;
+ border-radius:14px;padding:24px;text-align:center;
+ cursor:pointer;transition:.2s
+}
+.card:hover,.card.active{border-color:#c3a45d;transform:translateY(-3px)}
+.icon{font-size:28px;margin-bottom:14px}
+.card h2{font-size:16px;margin:8px 0}
+.card p{font-size:12px;color:#91a0b2;line-height:2}
+.form{
+ display:none;margin-top:22px;padding:22px;
+ background:#0b1521;border:1px solid #293d52;border-radius:12px
+}
+.form.show{display:block}
+label{display:block;font-size:13px;margin-bottom:12px;color:#d6bd7d}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #34495e;background:#111f2e;
+ color:white;font-size:15px;outline:none
+}
+input:focus{border-color:#c5a55e}
+button{
+ width:100%;padding:14px;margin-top:15px;
+ background:#b99a55;color:#101722;border:0;
+ border-radius:9px;font-weight:bold;font-size:14px;cursor:pointer
+}
+button:hover{background:#d2b66f}
+.message{font-size:12px;line-height:2;margin-top:14px;color:#e9c875}
+.footer{text-align:center;color:#718096;font-size:11px;margin-top:24px;line-height:2}
+.notice{
+ background:#291f12;border:1px solid #715a30;
+ color:#d9bd7a;padding:13px;border-radius:10px;
+ font-size:11px;line-height:2;margin-bottom:22px
+}
+@media(max-width:600px){
+ .cards{grid-template-columns:1fr}
+ .panel{padding:18px}
+ h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+ <header class="header">
+  <div class="logo">◆</div>
+  <h1>سامانه مدیریت اطلاعات و پرونده‌ها</h1>
+  <div class="subtitle">درگاه ورود به محیط نمایشی و آزمایشی</div>
+  <span class="demo">نسخه نمایشی ـ غیررسمی</span>
+ </header>
+
+ <main class="panel">
+
+  <div class="notice">
+   توجه: این وب‌سایت صرفاً یک پروژه نمایشی و آموزشی است و وابستگی یا ارتباطی با هیچ سازمان یا نهاد دولتی، نظامی یا امنیتی ندارد.
+  </div>
+
+  <div class="cards">
+
+   <div class="card" id="employeeCard" onclick="showForm('employee')">
+    <div class="icon">▣</div>
+    <h2>ورود کارکنان</h2>
+    <p>ورود آزمایشی با کد پرسنلی</p>
+   </div>
+
+   <div class="card" id="visitorCard" onclick="showForm('visitor')">
+    <div class="icon">◉</div>
+    <h2>بازدیدکنندگان</h2>
+    <p>ورود آزمایشی با شماره تلفن</p>
+   </div>
+
+  </div>
+
+  <div class="form" id="employeeForm">
+   <label>کد پرسنلی نمایشی</label>
+   <input id="employeeCode" type="text" inputmode="numeric" placeholder="کد پرسنلی را وارد کنید">
+   <button onclick="login('employee')">ورود به محیط نمایشی</button>
+   <div class="message" id="employeeMessage"></div>
+  </div>
+
+  <div class="form" id="visitorForm">
+   <label>شماره تلفن</label>
+   <input id="visitorPhone" type="tel" inputmode="numeric" placeholder="شماره تلفن را وارد کنید">
+   <button onclick="login('visitor')">ادامه</button>
+   <div class="message" id="visitorMessage"></div>
+  </div>
+
+ </main>
+
+ <footer class="footer">
+  محیط آزمایشی طراحی وب<br>
+  تمامی اطلاعات این صفحه نمونه و غیرواقعی هستند.
+ </footer>
+
+</div>
+
+<script>
+function showForm(type){
+ document.getElementById('employeeForm').classList.remove('show');
+ document.getElementById('visitorForm').classList.remove('show');
+ document.getElementById('employeeCard').classList.remove('active');
+ document.getElementById('visitorCard').classList.remove('active');
+
+ if(type==='employee'){
+  document.getElementById('employeeForm').classList.add('show');
+  document.getElementById('employeeCard').classList.add('active');
+ }else{
+  document.getElementById('visitorForm').classList.add('show');
+  document.getElementById('visitorCard').classList.add('active');
+ }
+}
+
+function login(type){
+ if(type==='employee'){
+  const code=document.getElementById('employeeCode').value.trim();
+  if(code==='691011752'){
+   document.getElementById('employeeMessage').textContent='ورود آزمایشی موفق بود.';
+   setTimeout(()=>location.href='dashboard.html',900);
+  }else{
+   document.getElementById('employeeMessage').textContent='کد واردشده معتبر نیست.';
+  }
+ }else{
+  const phone=document.getElementById('visitorPhone').value.trim();
+  if(!/^09\d{9}$/.test(phone)){
+   document.getElementById('visitorMessage').textContent='شماره تلفن را به‌درستی وارد کنید.';
+   return;
+  }
+  document.getElementById('visitorMessage').textContent='ورود آزمایشی ثبت شد.';
+  setTimeout(()=>location.href='dashboard.html',900);
+ }
+}
+</script>
+</body>
+</html>
