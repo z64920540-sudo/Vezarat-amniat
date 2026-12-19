@@ -1,1 +1,0 @@
-# Vezarat-amniat
